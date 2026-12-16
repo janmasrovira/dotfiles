@@ -19,3 +19,17 @@ to run stow individually. E.g. for =tmux= we would run:
 cd ~/dotfiles
 stow tmux
 #+end_example
+
+** Agent configuration
+Initialize the nested Codex repository and install both Stow packages from
+=~/dotfiles=. Keep the home directories separate so each tool can also
+write its own local state.
+
+#+begin_example
+git submodule update --init --recursive agents
+stow --no-folding agents
+stow --no-folding -d agents -t "$HOME" codex
+#+end_example
+
+Edit =agents/.agents/AGENTS.md= for instructions shared by Claude and Codex.
+Keep Codex settings in the =agents/codex= submodule.
